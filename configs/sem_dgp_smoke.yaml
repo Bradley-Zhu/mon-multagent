@@ -1,0 +1,45 @@
+# Smoke-test config for Experiment 1: structural equation DGP.
+experiment: sem_dgp
+seed: 5
+output_dir: outputs/sem_dgp/smoke
+
+nodes: [A1, A2, A3, A4, A5, A6, A7, A8]
+edges:
+  - [A1, A3]
+  - [A2, A3]
+  - [A2, A4]
+  - [A3, A5]
+  - [A4, A5]
+  - [A3, A6]
+  - [A5, A7]
+  - [A6, A7]
+  - [A5, A8]
+  - [A7, A8]
+phases: [early, middle, late]
+
+n0: 150
+n1: 160
+tau: 40
+scenario: se_single_node
+shift_magnitude: 1.0
+
+a_value: 0.35
+b_value: 0.22
+sigma_h: 0.20
+sigma_r: 0.30
+sigma_y: 0.35
+final_cost_alpha: 0.0
+final_cost_beta: [0.5, 0.55, 0.65, 0.7, 0.9, 0.9, 1.1, 1.2]
+
+ridge: 0.001
+top_r: 2
+lambda_y: 1.0
+k_ref: 0.5
+threshold_quantile: 0.99
+bootstrap_runs: 100
+include_full_region: true
+plot_methods:
+  - GLTR_joint_max
+  - GLTR_state_only
+  - outcome_only
+  - global_profile

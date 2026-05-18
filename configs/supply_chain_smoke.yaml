@@ -1,0 +1,45 @@
+# Smoke-test config for Experiment 2: semi-structural synthetic supply chain.
+experiment: semi_structural_supply_chain
+seed: 7
+output_dir: outputs/semi_structural_supply_chain/smoke
+
+nodes: [S1, S2, M1, M2, W1, W2, R1, R2]
+edges:
+  - [S1, M1]
+  - [S1, M2]
+  - [S2, M2]
+  - [M1, W1]
+  - [M2, W1]
+  - [M2, W2]
+  - [W1, R1]
+  - [W2, R1]
+  - [W2, R2]
+phases: [early, middle, late]
+
+n0: 150
+n1: 160
+tau: 40
+scenario: sc_local_supplier
+shift_magnitude: 1.0
+
+a_diag: [0.30, 0.30, 0.40, 0.40, 0.45, 0.45, 0.35, 0.35]
+b_supply: 0.20
+b_order: 0.00
+sigma_h: 0.20
+sigma_indicator: 0.12
+sigma_r: 0.10
+sigma_cost: 0.20
+rho: [0.2, 0.2, 0.5, 0.5, 0.8, 0.8, 1.0, 1.0]
+
+ridge: 0.001
+top_r: 2
+lambda_y: 1.0
+k_ref: 0.5
+threshold_quantile: 0.99
+bootstrap_runs: 100
+include_full_region: true
+plot_methods:
+  - GLTR_joint_max
+  - GLTR_state_only
+  - outcome_only
+  - global_profile

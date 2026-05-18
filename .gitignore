@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+
+# Generated artifacts
+outputs/
+data/
+figures/
+*.log
+
+# Local/HPC/private files
+docs/
+notes/
+slurm/
+*.slurm
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
