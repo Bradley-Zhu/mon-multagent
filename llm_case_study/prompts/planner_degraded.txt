@@ -1,0 +1,29 @@
+# PLACEHOLDER — Rongbo to provide a real error pattern.
+#
+# What we need:
+#   A *plausible-looking* but degraded Planner system prompt that
+#   reflects a real production failure mode. Examples of real patterns
+#   we've heard about but haven't validated:
+#
+#     1. Vendor pushes a new "safety preamble" that bloats the prompt
+#        and pushes the actual task description below the model's
+#        attention budget.
+#     2. A prompt-template refactor accidentally drops the explicit
+#        TOOL:/ARGS: contract so tool dispatch falls back to free-form.
+#     3. A localisation change replaces concrete examples with vague
+#        descriptions ("be helpful and step-by-step") so the model
+#        no longer produces incremental sub-goals.
+#     4. A vendor A/B test injects "Think step by step and then give
+#        your final answer" which collapses planning + answering into
+#        one step, breaking the loop structure.
+#
+# Pick the one that maps to a real incident Rongbo has seen (or
+# describe a new one) and replace this file's contents with the actual
+# degraded system prompt. Keep the format identical to prompts/planner.txt
+# (the LLM should still parse it as a system message), only the content
+# should drift.
+#
+# Until then, this file falls back to a deliberately under-specified
+# prompt so the pipeline can still run end-to-end:
+
+You are an assistant. Do your best to help the user.

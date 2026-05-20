@@ -1,0 +1,29 @@
+# In-control Phase I run on Math500. No perturbation.
+
+scenario: in_control
+dataset:
+  name: math500
+  kwargs:
+    n: 60
+    seed: 0
+
+flow:
+  n_loops: 5
+  max_tool_calls_per_loop: 1
+  tools_enabled: [calculator, python_exec]
+  prompt_dir: prompts
+  default_model:
+    provider: openai
+    model: gpt-4o-mini
+    temperature: 0.0
+    max_tokens: 1024
+    api_key_env: OPENAI_API_KEY
+
+judge:
+  provider: openai
+  model: gpt-4o-mini
+  temperature: 0.0
+  max_tokens: 256
+  api_key_env: OPENAI_API_KEY
+
+# perturbation: null

@@ -1,0 +1,25 @@
+# Monitor side (compatible with Bradley-Zhu/mon-multagent prototype)
+numpy>=1.24
+scipy>=1.10
+PyYAML>=6.0
+matplotlib>=3.7
+
+# LLM agent flow
+openai>=1.40         # also used for Together, vLLM, Ollama, any OpenAI-compatible endpoint
+anthropic>=0.34
+google-genai>=0.3    # Gemini (new SDK)
+tenacity>=8.2
+pydantic>=2.5
+
+# Datasets
+datasets>=2.18
+huggingface_hub>=0.23
+
+# Math eval
+sympy>=1.12
+math_verify>=0.5 ; python_version >= "3.10"
+
+# Tooling for executor/tool agent
+requests>=2.31
+beautifulsoup4>=4.12
+duckduckgo-search>=5.0

@@ -1,0 +1,30 @@
+# Phase II run on WikiMQA: planner system prompt drift.
+
+scenario: prompt_change_planner
+dataset:
+  name: wikimqa
+  kwargs:
+    n: 120
+    seed: 2
+
+flow:
+  n_loops: 5
+  max_tool_calls_per_loop: 1
+  tools_enabled: [web_search]
+  prompt_dir: prompts
+  default_model:
+    provider: openai
+    model: gpt-4o-mini
+    api_key_env: OPENAI_API_KEY
+
+perturbation:
+  tau: 40
+  shift_magnitude: 1.0
+  prompt_changes:
+    - module: Planner
+      new_prompt_path: prompts/planner_degraded.txt
+
+judge:
+  provider: openai
+  model: gpt-4o-mini
+  api_key_env: OPENAI_API_KEY

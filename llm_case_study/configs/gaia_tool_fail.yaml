@@ -1,0 +1,33 @@
+# Phase II run on GAIA: force python_exec to silently return empty in
+# every loop after tau.
+
+scenario: tool_fail_python_empty
+dataset:
+  name: gaia
+  kwargs:
+    n: 100
+    seed: 0
+    level: 1
+
+flow:
+  n_loops: 5
+  max_tool_calls_per_loop: 1
+  tools_enabled: [python_exec, web_search]
+  prompt_dir: prompts
+  default_model:
+    provider: openai
+    model: gpt-4o-mini
+    api_key_env: OPENAI_API_KEY
+
+perturbation:
+  tau: 40
+  shift_magnitude: 1.0
+  tool_fails:
+    - failure_mode: empty
+      affected_tools: [python_exec]
+      affected_loops: null   # apply to every loop
+
+judge:
+  provider: openai
+  model: gpt-4o-mini
+  api_key_env: OPENAI_API_KEY

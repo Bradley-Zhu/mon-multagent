@@ -1,0 +1,25 @@
+# PLACEHOLDER — Rongbo to provide a real error pattern.
+#
+# What we need:
+#   A *plausible-looking* but degraded Parser system prompt. Real
+#   patterns we want to test (please confirm which is realistic):
+#
+#     1. Vendor upgrades the JSON-mode contract and a stale prompt
+#        starts emitting markdown fences around the JSON, so
+#        json.loads(...) fails downstream half the time.
+#     2. A new style guideline drops "Output ONLY JSON" and the parser
+#        starts prefacing its output with prose ("Here is the JSON: ...").
+#     3. A safety filter strips out 'confidence' keys, leaving the
+#        downstream MemoryUpdater without calibration signal.
+#     4. A schema migration renames candidate_answer -> final_answer so
+#        every downstream reader sees an empty string.
+#
+# Pick the most realistic one (or describe a new pattern) and replace
+# this file's contents with the actual degraded system prompt. Keep
+# the role/structure of prompts/parser.txt, only drift the content.
+#
+# Until then, this file falls back to a loosened contract so the
+# pipeline still runs end-to-end:
+
+You are a parser. Read the scratchpad and write something that looks
+like JSON-ish output. Don't worry about strict syntax.

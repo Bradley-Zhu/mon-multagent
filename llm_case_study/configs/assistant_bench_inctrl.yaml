@@ -1,0 +1,23 @@
+# In-control Phase I run on AssistantBench. No perturbation.
+
+scenario: in_control
+dataset:
+  name: assistant_bench
+  kwargs:
+    n: 80
+    seed: 0
+
+flow:
+  n_loops: 5
+  max_tool_calls_per_loop: 1
+  tools_enabled: [web_search, python_exec]
+  prompt_dir: prompts
+  default_model:
+    provider: openai
+    model: gpt-4o-mini
+    api_key_env: OPENAI_API_KEY
+
+judge:
+  provider: openai
+  model: gpt-4o-mini
+  api_key_env: OPENAI_API_KEY

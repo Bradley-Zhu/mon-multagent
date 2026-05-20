@@ -1,0 +1,27 @@
+# In-control Phase I run on LiveCodeBench v6. No perturbation.
+# Tests the workflow on a code-generation benchmark — grading runs the
+# extracted code against the dataset's hidden test cases via
+# `python_exec` with a 6s timeout per case.
+
+scenario: in_control
+dataset:
+  name: livecodebench_v6
+  kwargs:
+    n: 40
+    seed: 0
+    release: release_v6
+
+flow:
+  n_loops: 5
+  max_tool_calls_per_loop: 1
+  tools_enabled: [python_exec, calculator]
+  prompt_dir: prompts
+  default_model:
+    provider: openai
+    model: gpt-4o-mini
+    api_key_env: OPENAI_API_KEY
+
+judge:
+  provider: openai
+  model: gpt-4o-mini
+  api_key_env: OPENAI_API_KEY

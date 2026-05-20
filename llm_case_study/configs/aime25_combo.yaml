@@ -1,0 +1,46 @@
+# Phase II run on AIME 2025: a COMBINED perturbation.
+#
+# Demonstrates that the three perturbation types compose freely within
+# one config:
+#   - prompt_change on Planner  (semantic drift)
+#   - prompt_change on Parser   (semantic drift)
+#   - tool_fail on python_exec  (sparse phase-specific anomaly)
+#
+# This is the recipe that replaces the old "system_update" syntactic
+# sugar — listing multiple prompt_changes does exactly what a
+# system_update used to do, and you can layer a tool_fail on top.
+
+scenario: combo_planner_parser_tool
+dataset:
+  name: aime25
+  kwargs:
+    n: 80
+    seed: 3
+
+flow:
+  n_loops: 5
+  max_tool_calls_per_loop: 1
+  tools_enabled: [calculator, python_exec]
+  prompt_dir: prompts
+  default_model:
+    provider: openai
+    model: gpt-4o-mini
+    api_key_env: OPENAI_API_KEY
+
+perturbation:
+  tau: 30
+  shift_magnitude: 1.0
+  prompt_changes:
+    - module: Planner
+      new_prompt_path: prompts/planner_degraded.txt
+    - module: Parser
+      new_prompt_path: prompts/parser_degraded.txt
+  tool_fails:
+    - failure_mode: empty
+      affected_tools: [python_exec]
+      affected_loops: [3, 4, 5]
+
+judge:
+  provider: openai
+  model: gpt-4o-mini
+  api_key_env: OPENAI_API_KEY

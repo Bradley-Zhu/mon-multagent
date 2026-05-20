@@ -1,0 +1,37 @@
+# Phase II run: swap Planner backend to a worse model at episode tau.
+
+scenario: backend_swap_planner
+dataset:
+  name: math500
+  kwargs:
+    n: 120
+    seed: 1   # disjoint from in-control split
+
+flow:
+  n_loops: 5
+  max_tool_calls_per_loop: 1
+  tools_enabled: [calculator, python_exec]
+  prompt_dir: prompts
+  default_model:
+    provider: openai
+    model: gpt-4o-mini
+    temperature: 0.0
+    max_tokens: 1024
+    api_key_env: OPENAI_API_KEY
+
+perturbation:
+  tau: 40
+  shift_magnitude: 1.0
+  model_swaps:
+    - module: Planner
+      new_model:
+        provider: openai
+        model: gpt-3.5-turbo
+        temperature: 0.0
+        max_tokens: 1024
+        api_key_env: OPENAI_API_KEY
+
+judge:
+  provider: openai
+  model: gpt-4o-mini
+  api_key_env: OPENAI_API_KEY

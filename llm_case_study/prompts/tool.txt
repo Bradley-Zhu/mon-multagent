@@ -1,0 +1,2 @@
+The Tool module is not an LLM agent — it executes the Planner's tool
+directive against the tool registry. This file is intentionally minimal.
